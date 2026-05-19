@@ -2,6 +2,8 @@ const express = require('express');
 const router = express.Router();
 const jwt = require('jsonwebtoken');
 
+const JWT_SECRET = process.env.JWT_SECRET || 'fallback_secret_key';
+
 // @route   POST /api/auth/login
 // @desc    Admin login
 // @access  Public
@@ -17,7 +19,7 @@ router.post('/login', (req, res) => {
     // Generate JWT token
     const token = jwt.sign(
       { username: adminUsername },
-      process.env.JWT_SECRET || 'fallback_secret_key',
+      JWT_SECRET,
       { expiresIn: '30d' }
     );
 

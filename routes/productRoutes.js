@@ -96,7 +96,7 @@ router.delete('/:id', protect, async (req, res) => {
 
     if (product) {
       // Optional: Delete image from Cloudinary when product is deleted
-      if (product.cloudinaryPublicId) {
+      if (product.cloudinaryPublicId && product.cloudinaryPublicId !== 'local-base64') {
         try {
           await cloudinary.uploader.destroy(product.cloudinaryPublicId);
         } catch (cloudinaryError) {

@@ -19,7 +19,11 @@ router.get('/', async (req, res) => {
     const products = await Product.find({}).sort({ createdAt: -1 });
     res.json(products);
   } catch (error) {
-    res.status(500).json({ message: 'Server Error: Could not fetch products' });
+    res.status(500).json({ 
+      message: 'Server Error: Could not fetch products', 
+      error: error.message, 
+      stack: error.stack 
+    });
   }
 });
 

@@ -1,6 +1,8 @@
 import os
 from PIL import Image
 
+import utils.transport
+import utils.session
 # Source screenshots are in Downloads
 photos_src_dir = r"C:\Users\patel\Downloads"
 output_dir = r"c:\Users\patel\OneDrive\Desktop\main project files\pravion store\product photos\cropped_clean"
